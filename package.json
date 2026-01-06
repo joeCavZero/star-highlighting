@@ -1,0 +1,25 @@
+{
+  "name": "star-highlighting",
+  "displayName": "star-highlighting",
+  "description": "A text highlighting for the star assembly language",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [{
+      "id": "star",
+      "aliases": ["star assembly language", "star"],
+      "extensions": [".star",".asm",".s"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "star",
+      "scopeName": "source.star",
+      "path": "./syntaxes/star.tmLanguage.json"
+    }]
+  }
+}

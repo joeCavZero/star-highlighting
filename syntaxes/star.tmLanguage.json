@@ -1,0 +1,122 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "star assembly language",
+  "scopeName": "source.star",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#processors" },
+    { "include": "#directives" },
+    { "include": "#labels" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#registers" },
+    { "include": "#pseudo_instructions" },
+    { "include": "#instructions" },
+    { "include": "#macro_params" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.star",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "processors": {
+      "patterns": [
+        {
+          "name": "keyword.control.preprocessor.star",
+          "match": "(?i)\\B@(include|define|once)\\b"
+        },
+        {
+          "name": "constant.character.escape.star",
+          "match": "\\\\(?=\\s*$)"
+        }
+      ]
+    },
+    "directives": {
+      "patterns": [
+        {
+          "name": "keyword.control.directive.section.star",
+          "match": "(?i)\\B\\.(data|instr)\\b"
+        },
+        {
+          "name": "keyword.other.directive.data.star",
+          "match": "(?i)\\B\\.(byte|word|space|string|stringz|checkpoint)\\b"
+        }
+      ]
+    },
+    "labels": {
+      "patterns": [
+        {
+          "name": "entity.name.label.star",
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*:"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.star",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.star",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.star",
+          "match": "\\b0x[0-9A-Fa-f]+\\b"
+        },
+        {
+          "name": "constant.numeric.binary.star",
+          "match": "\\b0b[01]+\\b"
+        },
+        {
+          "name": "constant.numeric.decimal.star",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "registers": {
+      "patterns": [
+        {
+          "name": "variable.other.register.star",
+          "match": "\\$(?:zero|a|b|c|d|e|f|g|aux1|aux2|aux3|carry|low|high|ra|sp)\\b"
+        },
+        {
+          "name": "variable.other.register.star",
+          "match": "\\$[A-Za-z_][A-Za-z0-9_]*\\b"
+        }
+      ]
+    },
+    "instructions": {
+      "patterns": [
+        {
+          "name": "keyword.operator.instruction.star",
+          "match": "\\b(add|sub|and|or|xor|shl|shr|lai|lli|beqr|bneqr|bgtr|bltr|bgtur|bltur|mulhl|divhl|muluhl|divuhl|not|xlb|lab|llb|sab|slb|j|mcall)\\b"
+        }
+      ]
+    },
+    "pseudo_instructions": {
+      "patterns": [
+        {
+          "name": "support.function.pseudo.star",
+          "match": "\\b(nope|move|jr|ret|li|la|lb|sb|lw|sw|mul|div|mod|swap|addi|subi|andi|ori|xori|shli|shri|inc|dec|muli|divi|modi|beqa|bneqa|bgta|blta|bgtua|bltua|ja)\\b"
+        }
+      ]
+    },
+    "macro_params": {
+      "patterns": [
+        {
+          "name": "variable.parameter.macro.star",
+          "match": "\\B%[A-Za-z_][A-Za-z0-9_]*\\b"
+        }
+      ]
+    }
+  }
+}
